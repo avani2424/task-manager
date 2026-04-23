@@ -16,7 +16,7 @@ export function useTasks() {
   return useQuery<Task[], Error>({
     queryKey: ['tasks'],
     queryFn: fetchTasks,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 60 * 5, 
   });
 }
 

@@ -13,7 +13,7 @@ export interface LocalTask {
   isLocal: true;
 }
 
-export type AnyTask = Task | LocalTask;
+export type TaskItem = Task | LocalTask;
 
 export type FilterStatus = 'all' | 'completed' | 'pending';
 

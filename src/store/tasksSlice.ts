@@ -20,7 +20,6 @@ const tasksSlice = createSlice({
     },
     toggleApiTaskCompletion: (state, action: PayloadAction<{ id: number; currentStatus: boolean }>) => {
       const { id, currentStatus } = action.payload;
-      // Optimistic toggle: if already overridden, flip it; otherwise flip from API value
       if (id in state.toggledTasks) {
         state.toggledTasks[id] = !state.toggledTasks[id];
       } else {

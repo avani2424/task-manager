@@ -22,9 +22,9 @@ export default function TaskForm({ onClose }: TaskFormProps) {
 
   function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
-    const validationError = validate(title);
-    if (validationError) {
-      setError(validationError);
+    const err = validate(title);
+    if (err) {
+      setError(err);
       return;
     }
 
@@ -47,13 +47,11 @@ export default function TaskForm({ onClose }: TaskFormProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/20 dark:bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      {/* Modal */}
       <div className="relative w-full max-w-md bg-white dark:bg-neutral-900 rounded-2xl shadow-xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">New Task</h2>
@@ -80,11 +78,10 @@ export default function TaskForm({ onClose }: TaskFormProps) {
               onChange={handleTitleChange}
               placeholder="Enter task title..."
               autoFocus
-              className={`w-full px-3 py-2.5 text-sm border rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 transition ${
-                error
+              className={`w-full px-3 py-2.5 text-sm border rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 transition ${error
                   ? 'border-red-300 focus:ring-red-200 dark:border-red-600'
                   : 'border-neutral-200 dark:border-neutral-700 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10'
-              }`}
+                }`}
             />
             {error && <p className="mt-1.5 text-xs text-red-500">{error}</p>}
           </div>
