@@ -10,8 +10,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        sans: ['var(--font-sans)', 'serif'],       // Playfair Display — use for headings
+        body: ['var(--font-body)', 'sans-serif'],  // Lato — used for body text (default)
       },
       colors: {
         neutral: {
